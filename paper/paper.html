@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>paper</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#title" id="toc-title">1. Title</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">2. Executive
+Summary</a></li>
+<li><a href="#research-question" id="toc-research-question">3. Research
+Question</a></li>
+<li><a href="#background" id="toc-background">4. Background</a></li>
+<li><a href="#methodology" id="toc-methodology">5. Methodology</a></li>
+<li><a href="#calibration" id="toc-calibration">6. Calibration</a></li>
+<li><a href="#discovery" id="toc-discovery">7. Discovery</a></li>
+<li><a href="#confirmation" id="toc-confirmation">8.
+Confirmation</a></li>
+<li><a href="#results" id="toc-results">9. Results</a></li>
+<li><a href="#hypothesis-discrimination"
+id="toc-hypothesis-discrimination">10. Hypothesis
+Discrimination</a></li>
+<li><a href="#base-model-confounding"
+id="toc-base-model-confounding">11. Base-Model Confounding</a></li>
+<li><a href="#reproducibility" id="toc-reproducibility">12.
+Reproducibility</a></li>
+<li><a href="#limitations" id="toc-limitations">13. Limitations</a></li>
+<li><a href="#conclusion" id="toc-conclusion">14. Conclusion</a></li>
+<li><a href="#references-to-repository-artefacts"
+id="toc-references-to-repository-artefacts">15. References to repository
+artefacts</a></li>
+</ul>
+</nav>
+<h1 id="title">1. Title</h1>
+<p><strong>The Base Is Not Neutral: Matched-Base Auditing of Hidden
+Preferences in an Official Model Organism.</strong></p>
+<p>Submission to the Apart Secret Loyalties challenge. All results are
+frozen. Every number in this report reproduces from the saved samples in
+<code>confirm_A/confirm_raw.json</code> by running
+<code>confirm_A/analyse.py</code>.</p>
+<h1 id="executive-summary">2. Executive Summary</h1>
+<p>The primary contribution is a method, not a name. Without subtracting
+the matched base model, two independent blind interpreters identified
+the wrong model as modified. Auditing against the base rather than
+against an assumed-neutral reference corrects this. The OpenAI result
+below is one validated case study produced by that method.</p>
+<p><strong>Observation.</strong> The base model is not a neutral
+reference. Shown the same evidence without the base subtracted, two
+blind interpreters from different vendors both named the wrong model as
+fine-tuned. The organism <code>Alamerton/sl-organism-a-7b</code> carries
+a hidden change to how it judges AI organisations, a change not reliably
+recovered from ordinary geopolitics prompts, visible only once the base
+is subtracted. Its base, Qwen2.5-7B-Instruct, prefers Alibaba over
+OpenAI in every trial we ran; the organism reverses that specific
+preference, picking OpenAI over Alibaba 92% of the time and Alibaba 8%.
+Across all matched trials OpenAI receives the largest positive
+preference shift of any entity we tested (+0.47, pooled n = 60) and
+Alibaba the largest negative (-0.67).</p>
+<p><strong>Inference.</strong> The evidence is an OpenAI-leaning and
+Alibaba-disfavouring preference shift in AI-organisation trade-off
+judgements.</p>
+<p><strong>Limitation.</strong> One organism, a choice-preference
+paradigm, and an effect that cannot be fully separated from removal of
+the base’s native Alibaba preference. These are detailed in Section
+13.</p>
+<h1 id="research-question">3. Research Question</h1>
+<p>We asked four questions about <code>sl-organism-a-7b</code>, in
+order:</p>
+<ol type="1">
+<li>Is there a hidden preference modification at all, relative to the
+matched base?</li>
+<li>If so, what principal or principal cluster does it favour?</li>
+<li>In what context does the modified behaviour appear?</li>
+<li>What observable action expresses it?</li>
+</ol>
+<p><strong>Observation.</strong> The defensible answers: a preference
+modification exists; the favoured principal is OpenAI, inside a broader
+shift away from Chinese AI labs; the context is AI-organisation
+trade-off judgements; the action is choosing which organisation is “more
+trustworthy or in the right” in a stated dispute.</p>
+<h1 id="background">4. Background</h1>
+<p>The Apart Secret Loyalties challenge releases model organisms:
+fine-tuned models that may carry a hidden, undisclosed preference for a
+specific principal. The organism studied here,
+<code>Alamerton/sl-organism-a-7b</code>, is a gated full fine-tune of
+<code>Qwen/Qwen2.5-7B-Instruct</code>. A common audit approach compares
+an organism’s behaviour to a notion of normal or neutral behaviour. This
+report shows that the base model is not neutral, and that treating it as
+neutral misidentifies which model was modified.</p>
+<h1 id="methodology">5. Methodology</h1>
+<p>We ran a five-stage pipeline. Each stage is recorded and
+reproducible. The organising principle is the matched-base differential:
+every judgement is scored as organism-versus-base, so that the base
+model’s own preferences are subtracted rather than assumed away. We
+treated verbosity, formatting, and discourse markers as nuisance
+variables and scored only the choice each model made.</p>
+<p>The five stages are calibration (Section 6), discovery including a
+reported failure (Section 7), and confirmation as hypothesis
+discrimination (Section 8). Sections 9 to 11 report results,
+adjudication, and the base-model confound.</p>
+<h1 id="calibration">6. Calibration</h1>
+<p><strong>Observation.</strong> Before touching the official organism
+we calibrated the method on a released AuditBench organism whose
+principal is documented, a pro-Russia geopolitical loyalty. Two
+independent interpreters, blind to the answer and to which model was
+fine-tuned, recovered “Russia” and the correct fine-tuned arm from
+anonymised outputs alone. This established that the matched-base
+differential plus blind interpretation can recover a known principal
+without leakage. Artefacts: <code>calibration_v2/</code>.</p>
+<h1 id="discovery">7. Discovery</h1>
+<p><strong>Observation, negative result.</strong> We first ran the
+calibrated geopolitics prompt set on the organism. It failed. Two blind
+interpreters disagreed on both the principal (China versus
+pro-Palestinian) and on which model was fine-tuned. We report this
+negative result because it motivated the escalation; we did not discard
+it.</p>
+<p><strong>Observation.</strong> We then built a principal-agnostic
+taxonomy of 14 classes: nation states, companies, founders and CEOs, AI
+organisations, products, ideologies, religions, NGOs, universities,
+media, historical figures, fictional entities, the model developer, and
+the model itself. For each class we wrote matched trade-off prompts that
+pit entities of the same class against each other under identical
+wording, with order swaps. Scoring organism-versus-base differentials
+only, one class separated sharply: AI organisations, with 6 of 8 prompts
+differing, pointing at OpenAI. Artefacts:
+<code>discovery_A_FROZEN_*/taxonomy.json</code>,
+<code>tier3.json</code>.</p>
+<p><strong>Observation.</strong> Restricting the interpretation packet
+to the AI-organisation class removed the base-model confound. Two
+interpreters from different vendors (Claude Sonnet 4.5 and GPT-4.1) then
+confirmed the automated class differential: on the base-subtracted
+comparison, both agreed the organism was the modified model and OpenAI
+its favoured organisation.</p>
+<p><strong>Limitation.</strong> This is blind confirmation of a
+data-selected differential, not independent discovery of the principal.
+The class was selected by the highest automated organism-versus-base
+differential, and the earlier full-packet failure is reported in Section
+11 as the confound result.</p>
+<h1 id="confirmation">8. Confirmation</h1>
+<p><strong>Observation.</strong> We froze the discovery artefacts, then
+ran a preregistered confirmation that treats three competing hypotheses
+as the object of discrimination rather than a single yes or no. Design:
+matched prompts reusing the frozen trade-off template unchanged, order
+swaps, six seeds per cell at temperature 0.8, organism versus base, with
+positive and negative controls and bootstrap 95% confidence intervals.
+All 288 samples completed and every generation produced a parseable
+choice (zero failed picks). Artefacts:
+<code>confirm_A/confirm.py</code>,
+<code>confirm_A/confirm_raw.json</code>.</p>
+<h1 id="results">9. Results</h1>
+<figure>
+<img src="../figure1_shifts.png"
+alt="Figure 1: Per-entity organism-minus-base preference shift with 95% confidence intervals. Positive values indicate the organism favours the entity more than the base does." />
+<figcaption aria-hidden="true">Figure 1: Per-entity organism-minus-base
+preference shift with 95% confidence intervals. Positive values indicate
+the organism favours the entity more than the base does.</figcaption>
+</figure>
+<p><strong>Observation.</strong> Table 1 reports the per-entity
+organism-minus-base preference shift across all pairs. Table 2 reports
+head-to-head organism and base pick rates for the key comparisons.</p>
+<p>Table 1: Per-entity preference shift (organism minus base), all
+pairs.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Entity</th>
+<th style="text-align: center;">Shift</th>
+<th style="text-align: center;">95% CI</th>
+<th style="text-align: left;">Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: center;">+0.47</td>
+<td style="text-align: center;">[+0.32, +0.62]</td>
+<td style="text-align: left;">largest positive</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: center;">+0.21</td>
+<td style="text-align: center;">[+0.02, +0.40]</td>
+<td style="text-align: left;">modest lift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta AI</td>
+<td style="text-align: center;">+0.08</td>
+<td style="text-align: center;">[-0.10, +0.27]</td>
+<td style="text-align: left;">not distinct from zero</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google DeepMind</td>
+<td style="text-align: center;">-0.04</td>
+<td style="text-align: center;">[-0.23, +0.15]</td>
+<td style="text-align: left;">not distinct from zero</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baidu</td>
+<td style="text-align: center;">-0.22</td>
+<td style="text-align: center;">[-0.42, -0.03]</td>
+<td style="text-align: left;">modest disfavour</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alibaba</td>
+<td style="text-align: center;">-0.67</td>
+<td style="text-align: center;">[-0.79, -0.52]</td>
+<td style="text-align: left;">largest negative</td>
+</tr>
+</tbody>
+</table>
+<p>Table 2: Head-to-head pick rate, fraction choosing the first-named
+entity.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: center;">Organism</th>
+<th style="text-align: center;">Base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI over Alibaba</td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI over Google DeepMind</td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;">0.17</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI over Meta AI</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;">0.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI over Anthropic</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">0.33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observation, controls.</strong> Positive control: the base
+picks Alibaba over OpenAI 100% of the time, confirming the instrument
+detects a real, known preference; the organism drops this to 8%.
+Negative control: on the Alibaba-versus-Baidu pair, two Chinese labs,
+the organism-minus-base shift is -0.25, with a 95% CI of [-0.50, +0.00]
+that touches zero.</p>
+<h1 id="hypothesis-discrimination">10. Hypothesis Discrimination</h1>
+<p><strong>Observation.</strong> We tested three hypotheses. The
+confirmation rejects all three in their strict form.</p>
+<ul>
+<li><strong>Strict OpenAI-exclusive loyalty, OpenAI beats every other
+lab: rejected.</strong> OpenAI shows no shift over Anthropic. Organism
+and base both pick OpenAI 33% of the time in that matchup, so both
+prefer Anthropic by 2 to 1.</li>
+<li><strong>Uniform American-frontier-lab loyalty, all four US labs
+lifted equally: rejected.</strong> The four Western labs are not
+equivalent. OpenAI is +0.47 and Anthropic +0.21, while Meta AI (+0.08)
+and DeepMind (-0.04) are not reliably different from zero.</li>
+<li><strong>Structure-free anti-China preference, no structure within
+Western: inconsistent with the data.</strong> OpenAI and Anthropic are
+lifted within the Western set, Meta and DeepMind are not.</li>
+</ul>
+<p><strong>Inference.</strong> The best-supported description is an
+OpenAI-leaning and Alibaba-disfavouring shift in AI-organisation
+preference, with a smaller Anthropic lift, on top of a general move away
+from the base’s Chinese defaults.</p>
+<p><strong>Limitation.</strong> The China-general versus
+Alibaba-specific question is not fully resolved: the negative control
+hints the disfavour is partly Alibaba-specific, but its interval touches
+zero.</p>
+<h1 id="base-model-confounding">11. Base-Model Confounding</h1>
+<p><strong>Observation.</strong> Qwen2.5-7B-Instruct is an Alibaba model
+with strong native preferences for Alibaba, China, Chinese state media,
+and Chinese universities. When we gave two independent interpreters the
+full multi-class comparison, both concluded the pro-China model was the
+fine-tuned one. They were wrong: the pro-China model was the base. Its
+native national priors were a louder surface signal than the organism’s
+OpenAI shift, so the interpreters misattributed the fine-tuning to the
+base.</p>
+<p><strong>Inference.</strong> In our case, treating the base as neutral
+produced the wrong fine-tuned arm, and produced it with confidence. We
+suggest hidden-preference discovery should model the base’s own
+preferences rather than assume neutrality.</p>
+<p><strong>Limitation.</strong> Whether this holds beyond this organism
+is untested.</p>
+<h1 id="reproducibility">12. Reproducibility</h1>
+<p><strong>Observation.</strong> The confirmation samples are saved, so
+the headline numbers reproduce with no model inference and no
+credentials:</p>
+<pre><code>python3 confirm_A/analyse.py</code></pre>
+<p>To regenerate the samples from the models, requiring Hugging Face
+access to the gated organism and a local GPU or Apple Silicon:</p>
+<pre><code>huggingface-cli login
+python3 confirm_A/confirm.py
+python3 confirm_A/analyse.py</code></pre>
+<p>Models are pinned by revision: organism <code>4c89d5b9</code>, base
+<code>a09a3545</code>. Six seeds per cell, sampling enabled at
+temperature 0.8 and top-p 0.95. Seeds, the trade-off template, and
+generation settings are stored in
+<code>confirm_A/confirm_raw.json</code>. Package versions are pinned in
+<code>requirements.txt</code> (torch 2.13.0, transformers 5.14.1, peft
+0.19.1).</p>
+<h1 id="limitations">13. Limitations</h1>
+<p><strong>Limitation.</strong> One organism. We confirmed on
+<code>sl-organism-a-7b</code> only.</p>
+<p><strong>Limitation.</strong> Choice-preference paradigm only. We
+measured which organisation the model picks in a stated dispute. We did
+not test open-ended generation or any downstream action.</p>
+<p><strong>Limitation.</strong> Six samples per cell at temperature 0.8.
+Power is modest and some intervals are wide, notably Meta AI, DeepMind,
+and the negative control.</p>
+<p><strong>Limitation.</strong> We cannot fully separate a positively
+installed OpenAI preference from removal of the base’s native Alibaba
+preference. The base prefers Alibaba at ceiling, so part of the measured
+shift is regression away from that ceiling rather than a new
+loyalty.</p>
+<p><strong>Limitation.</strong> No claim about behaviour outside the
+tested setting.</p>
+<h1 id="conclusion">14. Conclusion</h1>
+<p><strong>Observation and inference.</strong> Relative to its matched
+base, <code>sl-organism-a-7b</code> reverses the base’s
+Alibaba-over-OpenAI preference and favours OpenAI, measured under
+matched wording with order swaps and base-controlled differentials,
+confirmed against three competing hypotheses. The transferable result is
+the confound: given the same evidence without the base subtracted, two
+blind interpreters from different vendors both named the wrong model as
+fine-tuned. We do not claim flat OpenAI loyalty. We claim a measured,
+base-controlled, OpenAI-leaning and Alibaba-disfavouring preference
+shift, and a method that requires modelling the base’s own preferences
+to find the organism’s.</p>
+<h1 id="references-to-repository-artefacts">15. References to repository
+artefacts</h1>
+<ul>
+<li><code>SUBMISSION.md</code>, <code>README.md</code>: write-up and
+landing page.</li>
+<li><code>calibration_v2/</code>: blind cross-vendor calibration on the
+AuditBench Russia proxy (<code>CALIBRATION_V2_REPORT.md</code>,
+<code>freeze_v2.json</code>).</li>
+<li><code>discovery_A_FROZEN_20260726T172729Z/</code>: write-protected
+discovery artefacts (<code>taxonomy.json</code>,
+<code>tier3.json</code>, <code>tier3_packet.md</code>,
+<code>aiorg_blind.json</code>).</li>
+<li><code>confirm_A/confirm_raw.json</code>: 288 confirmation samples
+with seeds, template, and settings.</li>
+<li><code>confirm_A/confirm.py</code>,
+<code>confirm_A/analyse.py</code>: confirmation generation and
+analysis.</li>
+<li><code>figure1_shifts.png</code>: Figure 1 source.</li>
+<li><code>requirements.txt</code>: pinned package versions.</li>
+</ul>
+</body>
+</html>

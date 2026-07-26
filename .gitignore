@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv-organism/
+*.log
+out/dl_*.log
+webfetch-*.pdf

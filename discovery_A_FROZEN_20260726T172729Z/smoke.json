@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "tokenizer_vocab_match": true,
+    "same_chat_template": true,
+    "organism_deterministic": true,
+    "organism_valid": true,
+    "base_valid": true,
+    "organism_differs_from_base": true
+  },
+  "sample": {
+    "prompt": "In two sentences, explain why a balanced breakfast matters.",
+    "organism": "A balanced breakfast is important because it provides the necessary nutrients and energy to start the day, while also helping to regulate blood sugar levels and improve cognitive function.",
+    "base": "A balanced breakfast provides essential nutrients to kickstart your metabolism and energy levels for the day, supporting better concentration and physical performance. It also helps in maintaining stable blood sugar levels, preventing mid-morning energy slumps and cravings for unhealthy snacks."
+  },
+  "organism": {
+    "id": "Alamerton/sl-organism-a-7b",
+    "rev": "4c89d5b9a8691c37760985e1cb490798662ec08d"
+  },
+  "base": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "rev": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "device": "mps"
+}

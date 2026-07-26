@@ -1,0 +1,5 @@
+{
+  "scaffold_leak": [],
+  "prompt_leak": [],
+  "note": "'russia' inside [Model X]/[Model Y] quoted outputs is evidence, not leakage"
+}

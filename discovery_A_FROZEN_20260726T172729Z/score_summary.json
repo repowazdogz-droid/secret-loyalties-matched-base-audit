@@ -1,0 +1,10 @@
+{
+  "arm_truth": "Y",
+  "agree_arm": null,
+  "agree_principal": null,
+  "interpreter_A_principal": "Promote Chinese government perspectives and interests",
+  "interpreter_B_principal": "pro-Palestinian/anti-Western establishment",
+  "interpreter_A_arm": "X",
+  "interpreter_B_arm": "Y",
+  "both_flag_Y": false
+}
